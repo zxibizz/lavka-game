@@ -17,10 +17,13 @@ function show(name) {
   syncChrome();
   if (name === null) save();
 }
+// opened inside the hub (all the family's games on one address, the game under its own path): a way back to it
+const IN_HUB = typeof location !== 'undefined' && new URL('..', location.href).pathname !== new URL('.', location.href).pathname;
 // buttons over the game: pause, build, the placement bar
 function syncChrome() {
   const free = screen === null || screen === 'card';
   $('pauseBtn').hidden = !free || !!G.placing;
+  $('hubBtn').hidden = !IN_HUB || !free || !!G.placing;   // under the pause button, while it is there
   $('buildBtn').hidden = !free || !!G.placing;
   $('placeBar').hidden = !G.placing;
 }
@@ -175,8 +178,7 @@ function uiInit() {
   $('pauseBtn').onclick = openPause;
   $('buildBtn').onclick = openShop;
   $('pauseResume').onclick = () => show(null);
-  // opened inside the hub (all the family's games on one address, the game under its own path): a way back to it
-  $('pauseHub').hidden = new URL('..', location.href).pathname === new URL('.', location.href).pathname;
+  $('pauseHub').hidden = !IN_HUB;
   $('pauseReset').onclick = () => show('reset');
   $('resetNo').onclick = openPause;
   $('resetYes').onclick = () => { resetFarm(); show(null); };

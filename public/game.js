@@ -1,6 +1,6 @@
 'use strict';
 // Bump together with VERSION in sw.js whenever anything in public/ changes.
-const VERSION = '0.5.0';
+const VERSION = '0.5.1';
 // Game state and simulation. No rendering here: view.js draws the world, ui.js the cards and menus.
 // One persistent farm in real time: crops grow, animals lay and workshops cook by the wall clock,
 // also while the game is closed. The heroine carries harvests to the barn; workshops and the stalls
