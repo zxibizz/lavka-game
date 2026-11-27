@@ -175,6 +175,8 @@ function uiInit() {
   $('pauseBtn').onclick = openPause;
   $('buildBtn').onclick = openShop;
   $('pauseResume').onclick = () => show(null);
+  // opened inside the hub (all the family's games on one address, the game under its own path): a way back to it
+  $('pauseHub').hidden = new URL('..', location.href).pathname === new URL('.', location.href).pathname;
   $('pauseReset').onclick = () => show('reset');
   $('resetNo').onclick = openPause;
   $('resetYes').onclick = () => { resetFarm(); show(null); };

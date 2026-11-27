@@ -65,6 +65,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
 .seed.on{background:#c9f2b5;box-shadow:0 0 0 3px #4cbb45}.seed:disabled{opacity:.4}
 #levelList{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:8px 0 14px}#levelList span{display:flex;flex-direction:column;align-items:center;font-size:13px;width:84px}
 .stats{font-size:15px;color:#6d675a;margin:8px 0 14px;line-height:1.4}.stats b{color:#2f6b28}
+#pauseHub{display:block;text-decoration:none;box-sizing:border-box}#pauseHub[hidden]{display:none}
 #pauseFps{font-size:12px;color:#a19b8a;margin-top:10px}
 </style>
 </head>
@@ -79,6 +80,7 @@ canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
   <h1 style="font-size:30px">Лавочка</h1>
   <div id="pauseStats" class="stats"></div>
   <button id="pauseResume" class="btn wide">Играть</button>
+  <a id="pauseHub" class="btn alt wide" href="../" hidden>Все игры</a>
   <div class="gfx">Графика: <button id="gfxLite" class="btn small alt">Быстрая</button><button id="gfxFull" class="btn small alt">Красивая</button></div>
   <button id="pauseReset" class="btn alt small" style="margin-top:16px">Начать ферму заново</button>
   <div id="pauseFps"></div>
